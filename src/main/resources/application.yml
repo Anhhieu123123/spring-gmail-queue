@@ -1,0 +1,32 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://3.112.193.23:5432/postgresql?currentSchema=t2404e
+    username: postgresql
+    password: postgresql
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        default_schema: t2404e
+    show-sql: true
+
+  thymeleaf:
+    cache: false
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: your_gmail_account@gmail.com
+    password: your_app_password
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+server:
+  port: 8080

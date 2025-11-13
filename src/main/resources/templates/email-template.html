@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Thông tin sản phẩm</title>
+</head>
+<body>
+<p th:text="${message}">Xin chào,</p>
+
+<p>Dưới đây là danh sách sản phẩm chúng tôi gửi tới anh/chị:</p>
+
+<table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse;">
+    <thead>
+    <tr>
+        <th>Tên sản phẩm</th>
+        <th>Mô tả</th>
+        <th>Giá</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="p : ${products}">
+        <td th:text="${p.name}">Tên</td>
+        <td th:text="${p.description}">Mô tả</td>
+        <td th:text="${#numbers.formatDecimal(p.price, 0, 'COMMA', 0, 'POINT')}">0</td>
+    </tr>
+    </tbody>
+</table>
+
+<p>Trân trọng,</p>
+<p>Hệ thống gửi mail Spring Boot</p>
+</body>
+</html>
